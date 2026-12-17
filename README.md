@@ -27,7 +27,7 @@ Based on the [ReXGlue](https://github.com/rexglue/rexglue-sdk) ahead-of-time (AO
   <img src="https://github.com/user-attachments/assets/20acf720-86ca-4939-9b2f-3814e0a70dce" width="48%" alt="Disc" />
 </p>
 
-> **格式说明**：本项目**仅支持已解包的 XEX 格式游戏副本**（需包含 `default.xex` 与 `DATA/` 目录），**不支持 `.iso` 光盘镜像格式**。
+> **格式说明**：本项目支持 **已解包的 XEX 格式**（包含 `default.xex` 与 `DATA/` 目录）、**Xbox 360 `.iso` 光盘镜像** 以及 **实机提取的 GOD 格式文件夹**（如 `474507D1/`）。若提供 `.iso` 或 GOD，编译向导 `Setup.bat` 将自动解包至 `game_root/`。
 
 ---
 <p align="center">
@@ -49,14 +49,19 @@ Based on the [ReXGlue](https://github.com/rexglue/rexglue-sdk) ahead-of-time (AO
 > **安装方式说明**：放置好下方的 `game_root/` 游戏文件后，您既可以直接双击根目录的 **`Setup.bat`** 一键按流程引导完成全部安装与编译（每步完成后按 Enter 进入下一步），也可以手动依序运行 `scripts\` 下的 3 个脚本（`setup-game-assets.bat` → `run-codegen.bat` → `build-windows.bat`）。
 
 #### 0. 准备正版游戏文件
-请自行搜索相关教程，将您合法持有的 Xbox 360 正版《首都高バトルX》（Title ID: `474507D1`）光盘通过 Redump 等合法方式提取到电脑本地，并解包为 XEX 格式文件（包含 `default.xex` 与 `DATA/` 文件夹；不接受 `.iso` 镜像）。
+请自行将您合法持有的 Xbox 360 正版《首都高バトルX》（Title ID: `474507D1`）光盘提取到电脑本地。支持以下任意一种格式：
+- **XEX 解包格式**：包含 `default.xex` 与 `DATA/` 文件夹；
+- **ISO 光盘镜像**：Xbox 360 `.iso` 镜像文件；
+- **GOD 格式文件夹**：Xbox 360 实机提取的 GOD 目录（如 `474507D1/`，内含 `00004000/` 或 `00007000/` 等子目录及头文件、`.data` 分卷）。
 
 #### 1. 放置游戏文件并检测环境
 > **目录规划建议**：建议先将本项目解压/放置在一个磁盘空间充足的目录（如 `D:\STKX-recomp\`），并在其**同级目录**提前新建一个名为 **`ShutokouBattleX`** 的空文件夹（即 `..\ShutokouBattleX\`，例如 `D:\ShutokouBattleX\`）。后续编译完成时，脚本会自动将可独立运行的成品游戏与资源同步到该目录中，方便直接启动或整包迁移。
 
-将提取并解包后的游戏文件放置于 `game_root/` 目录：
+如果您持有的是 **XEX 解包文件**，请将其直接放入 `game_root/` 目录：
 - `game_root/default.xex`
 - `game_root/DATA/`
+
+如果您持有的是 **`.iso` 镜像** 或 **GOD 文件夹（如 `474507D1`）**，既可以提前放入项目根目录或 `game_root/` 中，也可以直接运行 **`Setup.bat`** 并在提示时将 `.iso` 文件或 `474507D1` 文件夹拖入窗口，向导会自动完成解包：
 
 然后直接双击根目录的 **`Setup.bat`**（向导会自动调用第 1–3 步），或手动运行环境与资源检测脚本：
 ```cmd
@@ -126,7 +131,7 @@ scripts\build-windows.bat
 ├── CMakeLists.txt                # CMake 构建配置文件
 ├── CMakePresets.json             # Visual Studio 2022 / Ninja 预设
 ├── manifest.toml                 # ReXGlue 静态重编译配置清单
-├── game_root/                    # ★ 游戏本体存放目录（需自行放入正版解包文件）
+├── game_root/                    # ★ 游戏本体存放目录（支持放入 XEX 解包文件，或由 Setup.bat 自动从 ISO/GOD 解包生成）
 │   ├── default.xex               #   Xbox 360 主程序文件
 │   └── DATA/                     #   游戏模型、贴图、音频与着色器资源
 ├── downloads/                    # 依赖安装包统一存放与校验目录（含 DOWNLOAD_LINKS.txt）
@@ -187,7 +192,7 @@ scripts\build-windows.bat
 
 This project is conceived and maintained by a single developer, with over 95% of the code generated with AI assistance. It is intended solely for personal learning and research, and timely future updates are not guaranteed. Illegal downloading and piracy are neither encouraged nor supported—please extract the game files only from a legal copy that you legitimately own!
 
-> **Format Notice:** Only **unpacked XEX-format game copies** (containing `default.xex` and the `DATA/` directory) are supported. **`.iso` disc image files are NOT supported.**
+> **Format Notice:** This project supports **unpacked XEX-format copies** (containing `default.xex` and `DATA/`), **Xbox 360 `.iso` disc images**, and **console-dumped GOD folders** (e.g. `474507D1/`). When using `.iso` or GOD, `Setup.bat` will automatically extract the files into `game_root/`.
 
 ---
 
@@ -202,14 +207,19 @@ This project is conceived and maintained by a single developer, with over 95% of
 > **Installation Options:** After placing your game files in `game_root/`, you can either double-click **`Setup.bat`** in the project root to run the entire setup and build pipeline step-by-step (pressing Enter between stages), or manually run the three scripts inside `scripts\` in order (`setup-game-assets.bat` → `run-codegen.bat` → `build-windows.bat`).
 
 #### 0. Prepare Legal Game Files
-Please search online for guides on how to dump (e.g., via Redump) your legally owned Xbox 360 disc of **Shutokou Battle X** (Title ID: `474507D1`) to your PC and unpack it into XEX format (containing `default.xex` and the `DATA/` directory; `.iso` images are not supported).
+Dump your legally owned Xbox 360 disc of **Shutokou Battle X** (Title ID: `474507D1`) to your PC in any of the following formats:
+- **Unpacked XEX**: Folder containing `default.xex` and the `DATA/` directory;
+- **ISO Disc Image**: Xbox 360 `.iso` image file;
+- **GOD Folder**: Console-dumped Games on Demand folder (e.g., `474507D1/` containing `00004000/` or `00007000/` with the package header and `.data` fragments).
 
 #### 1. Place Game Assets & Check Environment
 > **Folder Layout Tip:** We recommend placing this project folder in a drive/directory with sufficient disk space (e.g., `D:\STKX-recomp\`), and creating an empty sibling folder named **`ShutokouBattleX`** alongside it in the parent directory (i.e., `..\ShutokouBattleX\`, such as `D:\ShutokouBattleX\`) in advance. Once compilation finishes, the build script will automatically deploy a clean, standalone copy of the game and assets there for easy launching or portability.
 
-Place the extracted XEX game files into the `game_root/` directory:
+If you have **unpacked XEX files**, place them directly into the `game_root/` directory:
 - `game_root/default.xex`
 - `game_root/DATA/`
+
+If you have an **`.iso` image** or a **GOD folder (e.g., `474507D1`)**, you can either place it in the project root / `game_root/` beforehand, or simply run **`Setup.bat`** and drag-and-drop the `.iso` file or `474507D1` folder into the window when prompted—the wizard will extract it automatically:
 
 Then double-click **`Setup.bat`** in the project root (recommended), or manually run the environment and asset verification wizard:
 ```cmd
@@ -279,7 +289,7 @@ Once built, the executable, native launcher, and runtime DLLs are located at:
 ├── CMakeLists.txt                # CMake build configuration
 ├── CMakePresets.json             # Visual Studio 2022 / Ninja presets
 ├── manifest.toml                 # ReXGlue static recompilation manifest
-├── game_root/                    # ★ Game assets folder (place your unpacked copy here)
+├── game_root/                    # ★ Game assets folder (place unpacked XEX files here, or auto-extracted from ISO/GOD by Setup.bat)
 │   ├── default.xex               #   Xbox 360 main executable
 │   └── DATA/                     #   Game models, textures, audio & shader assets
 ├── downloads/                    # Unified package cache & verification folder (incl. DOWNLOAD_LINKS.txt)

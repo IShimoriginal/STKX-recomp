@@ -789,6 +789,9 @@ const StfsHashEntry* StfsContainerDevice::GetBlockHash(uint32_t block_index) {
 
 XContentPackageType StfsContainerDevice::ReadMagic(const std::filesystem::path& path) {
   auto map = memory::MappedMemory::Open(path, memory::MappedMemory::Mode::kRead, 0, 4);
+  if (!map || map->size() < 4) {
+    return XContentPackageType(0);
+  }
   return XContentPackageType(memory::load_and_swap<uint32_t>(map->data()));
 }
 
