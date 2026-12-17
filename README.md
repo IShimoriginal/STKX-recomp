@@ -1,6 +1,6 @@
 # 首都高バトルX (Shutokou Battle X) - Windows Native Recompilation
 
-[![Version](https://img.shields.io/badge/Version-0.6.0-blue.svg)]()
+[![Version](https://img.shields.io/badge/Version-0.7.1-blue.svg)]()
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64%20(DirectX%2012%20%2F%20Vulkan)-blue.svg)]()
 [![Recompiler](https://img.shields.io/badge/Recompiler-ReXGlue%20%2F%20ShiftGlue-emerald.svg)]()
 [![Title ID](https://img.shields.io/badge/Title%20ID-474507D1-orange.svg)]()
@@ -35,6 +35,14 @@ Based on the [ReXGlue](https://github.com/rexglue/rexglue-sdk) ahead-of-time (AO
   <img src="https://github.com/user-attachments/assets/939820f0-b8fd-422e-94c8-211b631e6bb2" width="32%" alt="Screenshot 2" />
   <img src="https://github.com/user-attachments/assets/962a4e8b-aa9f-4053-8e7d-2b5ee366c0f6" width="32%" alt="Screenshot 3" />
 </p>
+
+---
+
+### 更新内容
+
+**v0.7.1**
+1. 增加 GOD 及 ISO 格式支持。
+2. 修复 Tuning Shop 菜单条目不显示的问题。
 
 ---
 
@@ -193,6 +201,14 @@ scripts\build-windows.bat
 This project is conceived and maintained by a single developer, with over 95% of the code generated with AI assistance. It is intended solely for personal learning and research, and timely future updates are not guaranteed. Illegal downloading and piracy are neither encouraged nor supported—please extract the game files only from a legal copy that you legitimately own!
 
 > **Format Notice:** This project supports **unpacked XEX-format copies** (containing `default.xex` and `DATA/`), **Xbox 360 `.iso` disc images**, and **console-dumped GOD folders** (e.g. `474507D1/`). When using `.iso` or GOD, `Setup.bat` will automatically extract the files into `game_root/`.
+
+---
+
+### What's New
+
+**v0.7.1**
+1. Added support for GOD and ISO game formats.
+2. Fixed an issue where Tuning Shop menu items were not displayed.
 
 ---
 

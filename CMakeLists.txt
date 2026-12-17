@@ -302,7 +302,7 @@ endif()
 # Shutokou Battle X (首都高バトルX) Recompilation Game Target
 # Builds shutokou_battle_x.exe when recompiled sources exist
 # ==============================================================================
-set(STKX_RECOMP_VERSION "0.6.0")
+set(STKX_RECOMP_VERSION "0.7.1")
 message(STATUS "[SBX] STKX-recomp Version: ${STKX_RECOMP_VERSION}")
 
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/generated/entrypoint/sources.cmake")

@@ -30,7 +30,7 @@ namespace {
 constexpr wchar_t kWindowClassName[] = L"SBXLauncherWindowClass";
 constexpr wchar_t kIniSection[] = L"Launcher";
 #ifndef STKX_RECOMP_VERSION_W
-#define STKX_RECOMP_VERSION_W L"0.6.0"
+#define STKX_RECOMP_VERSION_W L"0.7.1"
 #endif
 
 enum ControlId : int {
